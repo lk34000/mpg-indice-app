@@ -34,8 +34,8 @@ df = load_data(CSV_PATH)
 
 # ── Curseurs ──────────────────────────────────────────────────────────────────
 st.sidebar.header("Coefficients de l'indice")
-alpha = st.sidebar.slider("α – Buts",              min_value=0.0, max_value=1.0, value=0.10, step=0.01)
-beta  = st.sidebar.slider("β – Passes décisives",  min_value=0.0, max_value=1.0, value=0.05, step=0.01)
+alpha = st.sidebar.slider("α – Buts",              min_value=0.0, max_value=0.5, value=0.10, step=0.005)
+beta  = st.sidebar.slider("β – Passes décisives",  min_value=0.0, max_value=0.5, value=0.05, step=0.005)
 gamma = st.sidebar.slider("γ – Matchs titulaire",  min_value=0.0, max_value=0.2, value=0.03, step=0.005)
 
 st.sidebar.markdown("---")
@@ -58,21 +58,7 @@ RENAME = {
     "totalAssists": "Passes D.", "totalStartedMatches": "Titulaire", "indice": "Indice",
 }
 
-# ── Top 20 ────────────────────────────────────────────────────────────────────
-st.subheader("Top 20 joueurs (toutes positions)")
-top20 = (
-    df[DISPLAY_COLS].sort_values("indice", ascending=False)
-    .head(20).rename(columns=RENAME).reset_index(drop=True)
-)
-top20.index += 1
-st.dataframe(
-    top20.style.format({"Note moy.": "{:.2f}", "Indice": "{:.3f}"}),
-    use_container_width=True,
-    height=680,
-)
-
 # ── 11 type 3-4-3 ─────────────────────────────────────────────────────────────
-st.markdown("---")
 st.subheader("11 type – Formation 3-4-3")
 
 SLOTS = [(1, "Gardien", 1), (2, "Défenseurs", 3), (3, "Milieux", 4), (4, "Attaquants", 3)]
@@ -94,4 +80,18 @@ st.dataframe(
     xi.style.format({"Note moy.": "{:.2f}", "Indice": "{:.3f}"}),
     use_container_width=True,
     height=430,
+)
+
+# ── Top 20 ────────────────────────────────────────────────────────────────────
+st.markdown("---")
+st.subheader("Top 20 joueurs (toutes positions)")
+top20 = (
+    df[DISPLAY_COLS].sort_values("indice", ascending=False)
+    .head(20).rename(columns=RENAME).reset_index(drop=True)
+)
+top20.index += 1
+st.dataframe(
+    top20.style.format({"Note moy.": "{:.2f}", "Indice": "{:.3f}"}),
+    use_container_width=True,
+    height=680,
 )
