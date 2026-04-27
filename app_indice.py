@@ -36,7 +36,7 @@ df = load_data(CSV_PATH)
 st.sidebar.header("Coefficients de l'indice")
 alpha = st.sidebar.slider("α – Buts",              min_value=0.0, max_value=0.5, value=0.10, step=0.005)
 beta  = st.sidebar.slider("β – Passes décisives",  min_value=0.0, max_value=0.5, value=0.05, step=0.005)
-gamma = st.sidebar.slider("γ – Matchs titulaire",  min_value=0.0, max_value=0.2, value=0.03, step=0.005)
+gamma = st.sidebar.slider("γ – Matchs titulaire",  min_value=0.0, max_value=0.1, value=0.03, step=0.005)
 
 st.sidebar.markdown("---")
 st.sidebar.markdown(
@@ -95,3 +95,24 @@ st.dataframe(
     use_container_width=True,
     height=680,
 )
+
+# ── Top 10 par poste ──────────────────────────────────────────────────────────
+st.markdown("---")
+st.subheader("Top 10 par poste")
+
+page_cols = st.columns(4)
+for col, (pos_id, label, _) in zip(page_cols, SLOTS):
+    top10_pos = (
+        df[df["position"] == pos_id]
+        .sort_values("indice", ascending=False)
+        .head(10)[DISPLAY_COLS]
+        .rename(columns=RENAME)
+        .reset_index(drop=True)
+    )
+    top10_pos.index += 1
+    col.markdown(f"**{label}**")
+    col.dataframe(
+        top10_pos.style.format({"Note moy.": "{:.2f}", "Indice": "{:.3f}"}),
+        use_container_width=True,
+        height=388,
+    )
